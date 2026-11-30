@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.5](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.4...comfyui-touch-resize-v0.2.5) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependency playwright to v1.65.1 ([#84](https://github.com/laurigates/comfyui-touch-resize/issues/84)) ([2754fc9](https://github.com/laurigates/comfyui-touch-resize/commit/2754fc9ee88ccb07c875cb59d5c84a18d85fd52e))
+
+
+### Miscellaneous
+
+* **deps:** update dependency virtualenv to v21.14.13 [security] ([#83](https://github.com/laurigates/comfyui-touch-resize/issues/83)) ([e35c026](https://github.com/laurigates/comfyui-touch-resize/commit/e35c026461615e742383cdede932e39947f66113))
+
 ## [0.2.4](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.3...comfyui-touch-resize-v0.2.4) (2026-11-26)
 
 
