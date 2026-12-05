@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.6](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.5...comfyui-touch-resize-v0.2.6) (2026-12-05)
+
+
+### Miscellaneous
+
+* **deps:** lock file maintenance ([#86](https://github.com/laurigates/comfyui-touch-resize/issues/86)) ([ec1b1a0](https://github.com/laurigates/comfyui-touch-resize/commit/ec1b1a0695376d461fc70acfea345eee169645c6))
+
 ## [0.2.5](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.4...comfyui-touch-resize-v0.2.5) (2026-11-30)
 
 
