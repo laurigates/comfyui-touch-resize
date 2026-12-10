@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.7](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.6...comfyui-touch-resize-v0.2.7) (2026-12-09)
+
+
+### Miscellaneous
+
+* **claude:** reconcile Claude Code config with the repo baseline ([#90](https://github.com/laurigates/comfyui-touch-resize/issues/90)) ([e3ff684](https://github.com/laurigates/comfyui-touch-resize/commit/e3ff68425ddbb7a1e4f7c3e7e76a053deea5afd6))
+
 ## [0.2.6](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.5...comfyui-touch-resize-v0.2.6) (2026-12-05)
 
 
