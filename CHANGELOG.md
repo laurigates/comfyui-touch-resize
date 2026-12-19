@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.8](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.7...comfyui-touch-resize-v0.2.8) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency playwright to v1.65.2 ([#89](https://github.com/laurigates/comfyui-touch-resize/issues/89)) ([bbfb34d](https://github.com/laurigates/comfyui-touch-resize/commit/bbfb34d947e6bdbe25487c5e97fb667cc4e0e643))
+
+
+### Miscellaneous
+
+* **claude:** reconcile Claude Code config with the repo baseline ([#93](https://github.com/laurigates/comfyui-touch-resize/issues/93)) ([5eb1224](https://github.com/laurigates/comfyui-touch-resize/commit/5eb1224696b7a7de1351d26cae50b6dac82cd82a))
+* **deps:** update dependency filelock to v4.3.0 [security] ([#88](https://github.com/laurigates/comfyui-touch-resize/issues/88)) ([930c767](https://github.com/laurigates/comfyui-touch-resize/commit/930c767e650f6224b66b2b9e2c4abec5941715d8))
+
 ## [0.2.7](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.6...comfyui-touch-resize-v0.2.7) (2026-12-09)
 
 
