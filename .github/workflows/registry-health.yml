@@ -54,6 +54,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PENDING_GRACE_HOURS: "6" # scan normally completes well under this
           ISSUE_LABEL: "registry-health"
+          TYPE_LABEL: "chore"
           # Commit the status to the release commit that triggered Publish;
           # otherwise (schedule/dispatch) to the checked-out HEAD.
           STATUS_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
@@ -114,7 +115,7 @@ jobs:
           highest=$(jq -r '.[] | select(.status == "NodeVersionStatusActive"
               or .status == "NodeVersionStatusFlagged"
               or .status == "NodeVersionStatusPending") | .version' versions.json | sort -V | tail -1)
-          body=$(mktemp); problem=""
+          body=$(mktemp); problem=""; findings=""; resolved=""
 
           if [ -z "$status" ]; then
             problem="missing"
@@ -226,24 +227,35 @@ jobs:
           fi
 
           gh label create "$ISSUE_LABEL" --color FBCA04 --description "Comfy Registry publish health" --force >/dev/null 2>&1 || true
+          # The type label keeps the weekly issue-label audit from reporting this
+          # issue as missing_type. No --force: an existing label keeps its look.
+          gh label create "$TYPE_LABEL" --description "Maintenance" >/dev/null 2>&1 || true
           # No error suppression: a failed lookup must fail the run, not read
           # as "no open issue" and open a duplicate.
           existing=$(gh issue list --label "$ISSUE_LABEL" --state open --json number --jq '.[0].number')
 
           if [ -n "$problem" ]; then
             # The marker identifies the verdict, so a repeat run can tell it
-            # already reported this one. It renders as nothing.
-            marker="<!-- registry-health ver=${ver} problem=${problem} phantom=${phantom:-none} -->"
+            # already reported this one. It renders as nothing. The /install
+            # fallback and a digest of the findings are part of the verdict: a
+            # re-scan or a moved fallback is news even under the same problem.
+            findings_digest=$(printf '%s' "$findings" | sha256sum | cut -c1-12)
+            marker="<!-- registry-health ver=${ver} problem=${problem} phantom=${phantom:-none} resolved=${resolved:-none} findings=${findings_digest} -->"
             title="Registry: release ${ver} not healthy (${problem})"
             { echo "_Detected by the registry-health workflow on $(date -u +%FT%TZ)._"; echo "$marker"; } >> "$body"
             unchanged=""
             if [ -z "$existing" ]; then
-              gh issue create --title "$title" --label "$ISSUE_LABEL" --body-file "$body"
+              gh issue create --title "$title" --label "$ISSUE_LABEL" --label "$TYPE_LABEL" --body-file "$body"
             else
               # Newest marker this workflow wrote, from the issue body or any
-              # comment; comments without a marker (people, older runs) are skipped.
-              alerts=$(gh issue view "$existing" --json body,comments \
-                --jq '[.body] + [.comments[].body] | map(select(contains("<!-- registry-health "))) | last // ""')
+              # comment. Only the bot's entries count (gh names it app/github-actions
+              # on the body, github-actions on comments), so a person quoting an
+              # older marker cannot reset the dedupe state.
+              alerts=$(gh issue view "$existing" --json author,body,comments \
+                --jq '[{a: .author.login, b: .body}] + [.comments[] | {a: .author.login, b: .body}]
+                  | map(select((.a // "") | test("^(app/)?github-actions(\\[bot\\])?$")) | .b
+                        | select(contains("<!-- registry-health ")))
+                  | last // ""')
               last=$(grep -oE '<!-- registry-health [^>]*-->' <<<"$alerts" | tail -n1 || true)
               if [ "$last" = "$marker" ]; then
                 unchanged=1
