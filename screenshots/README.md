@@ -54,8 +54,7 @@ ADR-0003.
 - **`ARG COMFYUI_REF`** (`Dockerfile`) — the ComfyUI release. The canvas is
   rendered by the frontend bundle that ships with this release; `v0.22.0`
   ships `comfyui-frontend-package==1.43.18`.
-- **Playwright version** — pinned in BOTH `Dockerfile` (`FROM
-  mcr.microsoft.com/playwright:v1.49.1-noble`) and `package.json`. Keep them
+- **Playwright version** — pinned in BOTH `Dockerfile` (the `FROM mcr.microsoft.com/playwright` tag) and `package.json`. Keep them
   in lockstep: the base-image tag pins the Chromium revision (the largest
   source of cross-host font-rendering drift) and the npm dep is the driver
   API. Bump both together.
