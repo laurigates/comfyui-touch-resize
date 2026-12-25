@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.10](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.9...comfyui-touch-resize-v0.2.10) (2026-12-24)
+
+
+### Miscellaneous
+
+* **deps:** update all non-major dependencies ([#75](https://github.com/laurigates/comfyui-touch-resize/issues/75)) ([f7eee4b](https://github.com/laurigates/comfyui-touch-resize/commit/f7eee4b16494b606b49e10099c64bc3cf56fc781))
+* **renovate:** keep runtime dependencies on a lower bound ([ba88705](https://github.com/laurigates/comfyui-touch-resize/commit/ba88705ad5d18edf2b0947214044d92574bef00b))
+
+## [0.2.9](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.8...comfyui-touch-resize-v0.2.9) (2026-12-23)
+
+
+### Miscellaneous
+
+* **deps:** update dependency filelock to v4.3.0 [security] ([#96](https://github.com/laurigates/comfyui-touch-resize/issues/96)) ([0beb4dc](https://github.com/laurigates/comfyui-touch-resize/commit/0beb4dc5c0ee225ed39c69a34d54701e313a815b))
+
 ## [0.2.8](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.7...comfyui-touch-resize-v0.2.8) (2026-12-18)
 
 
