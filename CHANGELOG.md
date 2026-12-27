@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.12](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.11...comfyui-touch-resize-v0.2.12) (2026-12-26)
+
+
+### Miscellaneous
+
+* adopt the shared tooling standard ([#103](https://github.com/laurigates/comfyui-touch-resize/issues/103)) ([4b810a9](https://github.com/laurigates/comfyui-touch-resize/commit/4b810a926e54101905ca2bb5f05c9fd5c6dcc7c9))
+
 ## [0.2.11](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.10...comfyui-touch-resize-v0.2.11) (2026-12-25)
 
 
