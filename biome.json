@@ -21,6 +21,7 @@
   "files": {
     "includes": [
       "src/**/*.ts",
+      "**/web/data/**/*.json",
       "**/tests/js/**/*.js",
       "vitest.config.js",
       "package.json",

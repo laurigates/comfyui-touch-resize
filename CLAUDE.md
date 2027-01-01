@@ -40,7 +40,7 @@ replaced and what it cost; read it before reintroducing any multi-finger idea.
 | `knip.json` | Dead-code / unused-dependency check config. |
 | `pyproject.toml` | Comfy Registry metadata. `PublisherId` + `version` are the fields you touch. `[tool.comfy] includes = ["web/dist"]` force-ships the built artifact. |
 | `package.json` | Dev toolchain — `bun build`, `tsc`, Vitest, Biome, knip. |
-| `.github/workflows/` | `ci.yml` (ruff/biome/typecheck+build/pytest/vitest/gitleaks), `publish.yml` (builds, then auto-publishes on version bump), `release-please.yml`. |
+| `.github/workflows/` | `ci.yml` (ruff/biome/typecheck+build/pytest/vitest/gitleaks), `publish.yml` (builds, then publishes when a GitHub release is published), `release-please.yml`. |
 | `tests/` | pytest stub suite. `tests/js/` Vitest suite for the pure helpers + reducer in `src/index.ts`. |
 | `screenshots/` | Containerized Playwright driver that regenerates `docs/handles.png`. |
 | `justfile` | `lint`, `format`, `typecheck`, `build`, `knip`, `test`, `check` recipes — the local CI gate. |
@@ -202,7 +202,8 @@ the variable.
 
 ## Releases
 
-Bump `version` in `pyproject.toml` and push to `main` →
+Merge the release-please PR (it sets `version`) → the published GitHub
+release triggers `publish.yml` →
 `Comfy-Org/publish-node-action` publishes to the Comfy Registry. Requires
 the `REGISTRY_ACCESS_TOKEN` repo secret. Use conventional commits;
 release-please maintains `CHANGELOG.md` and the version bump PR.
