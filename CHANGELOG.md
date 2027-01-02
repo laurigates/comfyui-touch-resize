@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.13](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.12...comfyui-touch-resize-v0.2.13) (2027-01-02)
+
+
+### Miscellaneous
+
+* **deps:** pin dependencies ([#70](https://github.com/laurigates/comfyui-touch-resize/issues/70)) ([2782b05](https://github.com/laurigates/comfyui-touch-resize/commit/2782b0563822cf29968bcce75f13f53acb0df84f))
+
 ## [0.2.12](https://github.com/laurigates/comfyui-touch-resize/compare/comfyui-touch-resize-v0.2.11...comfyui-touch-resize-v0.2.12) (2026-12-26)
 
 
